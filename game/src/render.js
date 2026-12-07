@@ -70,7 +70,7 @@ function windowPainting(w,night) {
   path([[742,96],[703,94],[696,136],[716,226],[733,267],[728,342],[767,342],[752,233]],night?'#385b6b':'#9b514b',INK,3);
   for(let i=0;i<5;i++){line([[457+i*7,117],[466+i*3,229]],night?'#73a0a044':'#d7956a55',2);line([[744-i*7,117],[735-i*3,229]],night?'#73a0a044':'#d7956a55',2);}
   line([[446,238],[480,246]],'#d7b376',5);line([[722,246],[756,238]],'#d7b376',5);
-  text(night?'CLICK MOON · TURN TO DAY':'CLICK SUN · TURN TO NIGHT',600,382,15,night?'#bddee3':'#fff0c9','center','sans-serif');
+  text(night?'CLICK MOON · TURN TO DAY':'CLICK SUN · TURN TO NIGHT',600,382,18,night?'#bddee3':'#fff0c9','center','sans-serif');
 }
 
 function hearth(night) {
@@ -179,7 +179,7 @@ function labels(w) {
     let [x,y,s]=positions[id]; let spot=HOTSPOTS[id];
     if(id==='cat' && w.catMoved) {x=Math.min(1035,w.mira.x+104);y=478;spot={x,y:531,radius:45};}
     glow(spot.x,spot.y,spot.radius+8,night?'#9edbd51b':'#ffde841c');
-    c.font='bold 14px sans-serif';const tw=c.measureText(s).width+24;rect(x-tw/2,y-17,tw,25,night?'#233542e8':'#49383de8');text(s,x,y,14,night?'#c0e5e1':'#ffe2a0','center','sans-serif');
+    c.font='bold 19px sans-serif';const tw=c.measureText(s).width+24;rect(x-tw/2,y-20,tw,30,night?'#233542e8':'#49383de8');text(s,x,y,19,night?'#c0e5e1':'#ffe2a0','center','sans-serif');
     oval(x-tw/2+7,y-5,2.5,2.5,night?'#afddd5':'#f6d184');
   }
 }
@@ -194,21 +194,21 @@ function jar(x,y,w,s=1) {
 
 function interfacePainting(w,cursor) {
   rect(0,0,1200,77,'#242935ec');line([[24,76],[1176,76]],'#b69a6c',1);
-  text('TWILIGHT COTTAGE',34,39,30,'#f7dfae');text('ONE ROOM. TWO TIMES. THREE LOST SUNBEAMS.',36,62,12,'#b5b5ac','left','sans-serif');
-  text(w.phase==='night'?'II / THE MOONLIT ROOM':'I / THE SUNLIT ROOM',1164,32,15,'#d2c6ae','right','sans-serif');
+  text('TWILIGHT COTTAGE',34,39,34,'#f7dfae');text('ONE ROOM. TWO TIMES. THREE LOST SUNBEAMS.',36,62,14,'#b5b5ac','left','sans-serif');
+  text(w.won?'DAWN / THE LIGHT RETURNS':w.phase==='night'?'II / THE MOONLIT ROOM':'I / THE SUNLIT ROOM',1164,32,15,'#d2c6ae','right','sans-serif');
   text(`${foundBeams(w)} / 3 BEAMS    ·    R RESTART`,1164,57,14,'#a8b9ba','right','sans-serif');
   rect(0,600,1200,150,'#252b36');line([[24,601],[1176,601]],'#a88c63',2);
   text(w.dialogue.speaker.toUpperCase(),33,629,15,'#edb977','left','sans-serif');
   // Wrap by measured width, never clip a story clue.
-  c.font='23px Georgia';const words=w.dialogue.text.split(' ');let row='',yy=628;
-  for(const word of words){if(c.measureText(row+word).width>1010){text(row,143,yy,23);row='';yy+=27;}row+=word+' ';}text(row,143,yy,23);
+  c.font='26px Georgia';const words=w.dialogue.text.split(' ');let row='',yy=628;
+  for(const word of words){if(c.measureText(row+word).width>1010){text(row,143,yy,26);row='';yy+=27;}row+=word+' ';}text(row,143,yy,26);
   line([[28,660],[1172,660]],'#67747b66',1);
   text('POCKET',34,709,12,'#b0b6b1','left','sans-serif');
   rect(103,671,94,70,'#3b4850');jar(143,702,w,.83);text(`${foundBeams(w)}/3`,181,730,13,'#ffdf9a','right','sans-serif');
   const selected=w.inventory.selected==='fish';rect(259,671,96,70,selected?'#6b6752':'#3b4850');
   path([[282,705],[297,694],[321,696],[333,705],[321,714],[297,716]],'#b8c6b9','#182f3b',2);path([[282,705],[271,693],[271,717]],'#d5ba8d');oval(322,702,2,2,'#27303a');line([[302,698],[308,706],[301,713]],'#698c8b',2);
-  text('JAR',208,691,14,'#e5d6b8','left','sans-serif');text('FISH',369,691,14,'#e5d6b8','left','sans-serif');
-  text(selected?'Selected · click Biscuit':'Click an object, then its story.',461,701,19,'#ddcaaa');
+  text('JAR',208,691,18,'#e5d6b8','left','sans-serif');text('FISH',369,691,18,'#e5d6b8','left','sans-serif');
+  text(selected?'Selected · click Biscuit':'Click an object, then its story.',461,701,22,'#ddcaaa');
   text('CLICK TO WALK & USE  /  ESC TO PUT AWAY',461,727,12,'#91a8ae','left','sans-serif');
   const verbs={eye:'LOOK AT',hand:'USE',mouth:'TALK TO',walk:'WALK'};
   const label=w.hover?`${verbs[cursor]} ${HOTSPOTS[w.hover.id].label}`:'FOLLOW THE LITTLE CLUES';
@@ -234,6 +234,8 @@ function ending(w) {
 }
 
 export function paint(context,world,cursor) {
-  c=context;c.clearRect(0,0,WIDTH,HEIGHT);room(world);biscuit(world);mira(world);labels(world);interfacePainting(world,cursor);
+  c=context;c.clearRect(0,0,WIDTH,HEIGHT);room(world);biscuit(world);mira(world);
+  if(world.started&&!world.won)labels(world);
+  interfacePainting(world,cursor);
   if(!world.started)title(world);if(world.won)ending(world);
 }

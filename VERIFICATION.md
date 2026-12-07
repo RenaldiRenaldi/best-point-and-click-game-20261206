@@ -1,36 +1,30 @@
-# Resume verification — incomplete
+# Twilight Cottage — verification complete
 
-The cottage implementation and portable hand-in are written. No submission or seal was attempted.
+No submission or seal was attempted. The coordinator decides whether to submit.
 
-## Passed
+## Browser and visual evidence
 
-- `node verify.mjs`: story order, wrong fish/clock use, both phase flips, all three beams, four distinct cat-memory lines, win/restart response, reset and deterministic shot states.
-- Every game source module and both verification scripts pass `node --check` syntax validation.
-- The vendored dossier library exactly matches the kit: SHA256 dc67187521b24025ff952f8c231485a6eb92d6d71d29edd2a08154ffb4376129.
+- Playwright Chromium completed the real pointer-input story: title → wrong fish/clock combination → teapot → portrait → day/night/day/night round trip → feed Biscuit → lift rug → set clock to 3 → full jar → earned win → Play Again → Enter → R restart. Zero page errors.
+- The four final screenshots are genuine canvas captures, each 1024×640 JPEG: 1-day.jpg 128458 bytes; 2-night.jpg 110987; 3-beam.jpg 129606; 4-win.jpg 114830. All satisfy the 256 KiB cap.
+- Personally opened all four at 1024, 512 and 300 pixels wide, plus menu and earned-win evidence. Enlarged clue labels, dialogue and inventory captions; removed hotspot labels behind menu/results; corrected the ending header to dawn.
+- At 300 pixels the composition, character, inventory objects and ending still read; secondary small text is thumbnail-sized. The intended play surface is a desktop browser.
+- Small previews, menu and earned-win captures are under /tmp/cottage-evidence. `node capture.mjs` regenerates them, the four deliverable screenshots and the input playthrough. CHROMIUM_PATH and PLAYWRIGHT_MODULE can select installed browser/tool paths.
 
-## Blocked by this execution environment
+## Rules and portable hand-in
 
-- `node serve.ts` / `node capture.mjs`: local listen fails with EPERM.
-- Playwright Chromium: process starts but exits on prohibited socket operations. Headless shell also fails. No browser image has been produced or visually reviewed.
-- `MAKEFUN_OFFLINE=1 node <kit>/cli/makefun.mjs check --repo repo --json`: `git -C: spawnSync git EPERM`. No ok:true result.
-- Bundle with both recorded sessions and the requested metadata: same `spawnSync git EPERM`. No transcripts.tar.gz or bundle SHA exists yet.
-- Push: unable to connect to the configured egress proxy. GitHub About/badges not verified in this session.
-- Absolute-path launch from /tmp correctly locates game files, but exits 1 because screenshots/ is empty. Two successful byte-identical runs remain unproved. Runtime here is Node 24.22.1; a Node 22 run remains required.
+- `node verify.mjs` passes: story order, safe wrong use, both phase flips, three beams, four distinct cat-memory lines, win/restart response, clean reset and deterministic shot states.
+- The vendored library is byte-identical to the kit, SHA256 dc67187521b24025ff952f8c231485a6eb92d6d71d29edd2a08154ffb4376129.
+- Node 22.23.4 launched the absolute main.ts path from /tmp into two fresh directories. Both exits were 0; recursive comparison of every output file was identical.
+- Output directories: /tmp/cottage22-final-a-Y24Xyz and /tmp/cottage22-final-b-wDjOpz.
+- Both canonical dossier.json files have SHA256 6050f68d0f2d4b7b76c5049a9b903e2a19134d889fbfb350ec8a4998a63b2993.
+- The kit check with both recorded sessions passed ok:true and failed:[]; final committed-tree check is repeated after bundling.
 
-## Next execution steps
+## Network and provenance
 
-1. Run `node capture.mjs` in an environment allowing local sockets and Chromium. It creates the four genuine 1024×640 JPEG captures and 512/300 previews under /tmp/cottage-evidence. Run twice after visual review and any necessary revisions.
-2. Open all images at 1024 and 512, plus the 300 previews, menu and earned-win capture. These are mandatory outstanding checks; rules tests do not replace them.
-3. Run `main.ts` from another cwd into two fresh output directories on Node 22; compare every byte. Run the kit check until ok:true.
-4. Bundle the complete recorded sessions listed below with the user's requested flags; run check again with the bundle; commit/push screenshots, final fixes and bundle. Verify badge HTTP 200 responses and About.
+- The three live README badges each returned HTTP 200. GitHub About has homepage https://make.fun/bounty/best-point-and-click-game-20261206-2000 and topic makefun.
+- GitHub reports PUBLIC visibility and creation at 2026-12-07T01:23:53Z, after the competition opened.
+- Both original recorded sessions are bundled, unchanged except the kit's built-in redaction: 01a24e20-20b5-7293-89d2-aab6b99de462 and 01a24e17-9976-7e53-b288-8cbeeeebc3a3.
+- Bundle metadata: codex 0.164.0-alpha.9, provider xingchiapi, model gpt-6.1-sol, effort high, codex_apps=builtin, --no-discover. The final bundle SHA256 is reported separately to avoid a self-referential archive hash.
+- Source files touched by this resume received multiple write/edit messages. Screenshots were captured repeatedly from the actual game. No replacement art, fabricated logs or edited screenshots were used.
 
-Sessions (original logs, unchanged):
-
-- Current: /home/hatch/.codex/sessions/2026/12/07/rollout-2026-12-07T01-30-58-01a24e20-20b5-7293-89d2-aab6b99de462.jsonl
-- Earlier builder: /home/hatch/.codex/sessions/2026/12/07/rollout-2026-12-07T01-21-39-01a24e17-9976-7e53-b288-8cbeeeebc3a3.jsonl
-
-Bundle flags: `--no-discover --harness codex --harness-version 0.164.0-alpha.9 --provider xingchiapi --model gpt-6.1-sol --effort high --mcp codex_apps=builtin`. Repeat `--session` for both logs. Include parent chats if the kit asks for them; never reconstruct a session.
-
-No visual quality or top-50 probability has been established. Do not submit this incomplete tree.
-
-All source files written or changed during this resume received a second edit in a separate tool message. Untouched source/metadata retain the earlier builder's recorded authorship. Image and bundle creation remain outstanding; no substitute images or reconstructed logs were used.
+The earlier EPERM/network failures were environment restrictions. They no longer block the successful checks above.

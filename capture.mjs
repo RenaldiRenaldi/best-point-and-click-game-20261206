@@ -21,7 +21,8 @@ const server=createServer((req,res)=>{
 await new Promise((yes,no)=>{server.once('error',no);server.listen(0,'127.0.0.1',yes);});
 let browser;
 try {
-  browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+  const executablePath=process.env.CHROMIUM_PATH || '/home/hatch/.cache/ms-playwright/chromium-1169/chrome-linux/chrome';
+  browser=await chromium.launch({headless:true,executablePath,args:['--no-sandbox','--disable-dev-shm-usage']});
   const page=await browser.newPage({viewport:{width:1024,height:640},deviceScaleFactor:1});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   const url='http://127.0.0.1:'+server.address().port;
