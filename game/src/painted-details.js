@@ -39,7 +39,8 @@ export function paintWallAndLight(c,night) {
   // Window light breaks across the floor in four broad panes.
   for(let row=0;row<2;row++)for(let col=0;col<2;col++) {
     const x=462+col*116-row*53,y=441+row*66;
-    c.fillStyle=night?'#89cde518':'#ffe5a52b';c.beginPath();
+    // Daylight stays on the floor, bright enough to read around the rug.
+    c.fillStyle=night?'#89cde518':'#ffe5a545';c.beginPath();
     c.moveTo(x,y);c.lineTo(x+104,y);c.lineTo(x+151,y+56);c.lineTo(x-29,y+56);c.fill();
   }
   for(let i=0;i<48;i++) {
