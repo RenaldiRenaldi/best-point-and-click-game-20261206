@@ -12,6 +12,7 @@
 - Node 22.23.0 ran the absolute main.ts path from `/tmp` into two fresh directories, both exit 0: `/tmp/cottage-improved-22-9isr1wrv` and `/tmp/cottage-improved-22-ihfveisk`. All 16 output files match by SHA256; canonical dossier SHA256 `4c5666ccbb71b8e986f3fbe1a3e82e47991e4aaa5b07e32662a89ca82906de3f`.
 - The intended reading/exploration length remains about five to seven minutes; this is a design target, not a measured first-time human completion result. The automated input route is deliberately faster.
 - No submit or seal command was run. Final kit check and the new bundle digest are reported after bundling. No ranking claim or first-time human timing is inferred from the automated checks.
+- Improvement-round kit check: `ok:true`, `failed:[]`, 25 checks, three parsed sessions, 97.3% credited authorship. The kit notes that this session did not quote the existing init anchor before its first edit; it explicitly treats this as a non-rejecting note with no effect on score, place or payout. Submission-only wallet ownership and source-upload checks remain the coordinator’s submission steps.
 
 The sections below preserve the previous round’s evidence; their four-memory count and old screenshot hashes describe that earlier build, not this improved release.
 
