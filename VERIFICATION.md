@@ -13,10 +13,11 @@ No submission or seal was attempted. The coordinator decides whether to submit.
 ## Rules and portable hand-in
 
 - `node verify.mjs` passes: story order, safe wrong use, both phase flips, three beams, four distinct cat-memory lines, win/restart response, clean reset and deterministic shot states.
+- Shot scenes replay window, fish, rug and clock actions through the real rules; no direct phase/clock/win assignment. The final re-capture and input playthrough passed, with all four JPEGs byte-identical to the reviewed captures.
 - The vendored library is byte-identical to the kit, SHA256 dc67187521b24025ff952f8c231485a6eb92d6d71d29edd2a08154ffb4376129.
 - Node 22.23.4 launched the absolute main.ts path from /tmp into two fresh directories. Both exits were 0; recursive comparison of every output file was identical.
-- Output directories: /tmp/cottage22-final-a-Y24Xyz and /tmp/cottage22-final-b-wDjOpz.
-- Both canonical dossier.json files have SHA256 6050f68d0f2d4b7b76c5049a9b903e2a19134d889fbfb350ec8a4998a63b2993.
+- Output directories: /tmp/cottage22-release-a-9FqMx0 and /tmp/cottage22-release-b-tyCoBN.
+- Both canonical dossier.json files have SHA256 dd13457837106e0c4c2c7c3c1ecc6eb545af80bce91ab0d0f758fe70971fbac1.
 - The kit check with both recorded sessions passed ok:true and failed:[]; final committed-tree check is repeated after bundling.
 
 ## Network and provenance

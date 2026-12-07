@@ -2,15 +2,11 @@ import { inspectHotspot, useSelectedItem } from './puzzles.js';
 import { createWorld } from './world.js';
 import { chooseItem } from './inventory.js';
 
-function getBeam(world, phase, id) {
-  world.phase = phase;
-  inspectHotspot(world, id);
-}
+const CLOCK_CLUE_HOUR = 3;
 
 function playStory(world, name) {
   if (name === 'night') {
-    world.phase = 'night';
-    world.dialogue = { speaker: 'Mira', text: 'Moonlight settles in. Biscuit’s ears wake before the rest of him.' };
+    inspectHotspot(world, 'window');
   } else if (name === 'beam') {
     inspectHotspot(world, 'teapot');
     inspectHotspot(world, 'portrait');
@@ -19,13 +15,13 @@ function playStory(world, name) {
   } else if (name === 'win') {
     inspectHotspot(world, 'teapot');
     inspectHotspot(world, 'portrait');
-    world.phase = 'night';
-    world.inventory.selected = 'fish';
+    inspectHotspot(world, 'window');
+    chooseItem(world, 'fish');
     useSelectedItem(world, 'cat');
-    getBeam(world, 'night', 'rug');
-    world.phase = 'day';
-    world.clockHour = 2;
-    getBeam(world, 'day', 'clock');
+    inspectHotspot(world, 'rug');
+    inspectHotspot(world, 'window');
+    // From the fresh world's twelve, take the same three clicks a player takes.
+    for (let clicks = 0; clicks < CLOCK_CLUE_HOUR; clicks += 1) inspectHotspot(world, 'clock');
     chooseItem(world, 'jar');
   }
 }
