@@ -1,5 +1,20 @@
 # Twilight Cottage — verification complete
 
+## Improvement round — 7 December 2026
+
+- Live competition rechecked: open, accepting submissions, $100, deadline 2026-12-07T20:00:00Z; 8,529 submissions at the first read of this round.
+- Added the story prerequisite: a cold teapot points to the hearth; only moonlight wakes its banked ember; warmth survives sunrise and lets the teapot sing. One new puzzle step, no timer or destructive wrong action.
+- Biscuit now has seven reachable memory lines: hungry, fed, ember lit, teapot heard, and one/two/three beams. `node verify.mjs` exercises those seven states, the cold-tea gate, daylight refusal, preserved warmth, safe wrong use, win and clean reset.
+- The code-drawn art adds oak boards and wainscot, broken plaster strokes, a vine frieze, woven rug stitches and medallion, glazed teapot flowers, ceramic highlights, clock carving, curtain weave, Mira’s coat detail, and earned fire reflections. Surface marks use fixed seeds; no image assets or network loads were added.
+- `node capture.mjs` passed the actual pointer route: title, fish/clock wrong use, cold teapot, daylight hearth refusal, moonrise, light ember, sunrise, teapot/portrait beam, night feeding/rug beam, three clock clicks, jar, earned win, Play Again, Enter and R restart. Zero page errors. All four screenshots were captured repeatedly from Chromium.
+- Personally opened all four updated screenshots at 1024, 512 and 300 pixels wide. Window, Mira, Biscuit, usable objects and both inventory objects remain distinct, with no overlap or clipping. Main labels/dialogue read at 512; secondary text is small at 300, while composition and objects still read.
+- Screenshot sizes: day 132,522; night 119,143; beam 134,856; win 116,192 bytes. All are genuine 1024×640 JPEGs below 256 KiB.
+- Node 22.23.0 ran the absolute main.ts path from `/tmp` into two fresh directories, both exit 0: `/tmp/cottage-improved-22-9isr1wrv` and `/tmp/cottage-improved-22-ihfveisk`. All 16 output files match by SHA256; canonical dossier SHA256 `4c5666ccbb71b8e986f3fbe1a3e82e47991e4aaa5b07e32662a89ca82906de3f`.
+- The intended reading/exploration length remains about five to seven minutes; this is a design target, not a measured first-time human completion result. The automated input route is deliberately faster.
+- No submit or seal command was run. Final kit check and the new bundle digest are reported after bundling. No ranking claim or first-time human timing is inferred from the automated checks.
+
+The sections below preserve the previous round’s evidence; their four-memory count and old screenshot hashes describe that earlier build, not this improved release.
+
 No submission or seal was attempted. The coordinator decides whether to submit.
 
 ## Browser and visual evidence
