@@ -1,5 +1,15 @@
 # Twilight Cottage — verification complete
 
+## Screenshot visibility fixes — 7 December 2026
+
+- Shot `night` now earns the hearth and portrait beam, feeds Biscuit at night, then talks to him through the real puzzle rules. Its dialogue speaker is BISCUIT: “One down. The rug smells of sunlight now.” The jar shows 1/3 and both JAR and FISH remain visible.
+- Victory floods the room behind the dark readable card with gold. Daylight floor panes and the banked daytime ember have slightly stronger warmth; the cover composition is unchanged.
+- All four screenshots were recaptured in Playwright Chromium and personally viewed at 1024 and 512 pixels wide. Main hotspot labels, dialogue, speaker labels and both inventory objects remain readable, without overlap or clipping. Secondary footer text is necessarily small at 512.
+- `node verify.mjs` passed all three beams, seven cat memories, wrong use, win/reset and deterministic shot state. `node capture.mjs` passed the real pointer route including fish/clock wrong use, cold-tea gate, night hearth, three beams, jar win, Play Again, Enter and R restart, with zero page errors.
+- Node 22.23.4 launched the absolute main.ts path from `/tmp` into fresh directories `/tmp/cottage-fix-22-a-2wclbgom` and `/tmp/cottage-fix-22-b-rx_fy31v`. Both exited 0; all 16 output files are byte-identical. Dossier SHA256: `663374d94f9413ec740477f7da27328abf4e5a4fefa811db5f79d753c54d445e`.
+- Owner wallet JSON is present; all three README badge URLs returned HTTP 200; GitHub homepage and makefun topic are correct. No submit or seal was run.
+- Current screenshot bytes: day 132,666; night 116,440; beam 134,802; win 102,200. Each is 1024×640 and below 256 KiB. The historical evidence below describes earlier releases and is preserved as such.
+
 ## Improvement round — 7 December 2026
 
 - Live competition rechecked: open, accepting submissions, $100, deadline 2026-12-07T20:00:00Z; 8,529 submissions at the first read of this round.
