@@ -240,7 +240,10 @@ function title(w) {
 }
 
 function ending(w) {
-  glow(600,340,480,'#ffd37455');rect(271,207,658,377,'#28323bed');
+  // Let the awake Sun tint the whole room before the readable victory card.
+  rect(0,77,1200,523,'#f2b84766');
+  glow(600,340,520,'#ffd37488');
+  rect(271,207,658,377,'#28323bed');
   line([[292,224],[908,224]],'#d5af6f',2);line([[292,569],[908,569]],'#d5af6f',2);
   star(600,265,22);text('THE SUN IS AWAKE',600,339,43,'#ffe0a0','center');
   text('Three small kindnesses. One more morning.',600,389,24,'#f2d9b1','center');
