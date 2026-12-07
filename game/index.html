@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17283b">
+  <title>Twilight Cottage</title>
+  <style>
+    :root { color-scheme: dark; background: #152133; }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body { display: grid; place-items: center; background: radial-gradient(ellipse at 50% 45%, #334456, #111b2a 75%); }
+    #game { display: block; width: min(100vw, 160vh); height: min(100vh, 62.5vw); max-width: 1600px; max-height: 1000px; border: 1px solid #8d7553; box-shadow: 0 16px 70px #060d17; cursor: none; touch-action: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  </style>
+</head>
+<body>
+  <canvas id="game" width="1200" height="750" aria-label="Twilight Cottage point and click adventure"></canvas>
+  <p class="sr-only" id="help">Click objects to inspect them. Click an inventory object, then a hotspot to use it. Click the sun or moon in the window to change the room between day and night. Press Escape to clear the selected object.</p>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

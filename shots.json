@@ -1,0 +1,8 @@
+{
+  "shots": [
+    { "file": "1-day.jpg", "shot": "day", "description": "Mira in the sunlit cottage with three glowing clues, dialogue, and the two starting objects." },
+    { "file": "2-night.jpg", "shot": "night", "description": "The same cottage in blue moonlight, with Biscuit, the rug, and the clock available." },
+    { "file": "3-beam.jpg", "shot": "beam", "description": "Mira has uncovered a sunbeam and the jar records its warmth." },
+    { "file": "4-win.jpg", "shot": "win", "description": "The jar wakes the Sun and fills the cottage with gold." }
+  ]
+}
