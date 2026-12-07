@@ -7,6 +7,7 @@ export function createWorld() {
     catMoved: false,
     catMemory: 0,
     teapotHeard: false,
+    hearthLit: false, // A banked ember wakes only at night; its warmth survives dawn.
     clockClue: false,
     clockHour: 12,
     inventory: { jar: true, fish: true, selected: null },

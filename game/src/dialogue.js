@@ -7,12 +7,20 @@ const BISCUIT_LINES = [
   'All three! Biscuit purrs a tiny dawn into Mira’s scarf.'
 ];
 
+const BISCUIT_EXTRA_MEMORIES = {
+  fire: 'Biscuit remembers the night the hearth caught: “Warm paws, brave sparks.”',
+  tune: 'Biscuit remembers the teapot’s first song: “That was the Sun clearing its throat.”'
+};
+
 export function say(world, speaker, text) {
   setDialogue(world, speaker, text);
 }
 
 export function biscuitRemembers(world) {
   const count = foundBeams(world);
+  if (world.catFed && count === 0 && world.teapotHeard) return BISCUIT_EXTRA_MEMORIES.tune;
+  if (world.catFed && count === 0 && world.hearthLit) return BISCUIT_EXTRA_MEMORIES.fire;
+  if (world.catFed && count === 0) return 'Biscuit remembers your fish: “A fair trade. Now wake the ember in the hearth.”';
   if (!world.catFed) return BISCUIT_LINES[0];
   return BISCUIT_LINES[Math.min(3, count)];
 }

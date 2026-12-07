@@ -4,15 +4,24 @@ import { chooseItem } from './inventory.js';
 
 const CLOCK_CLUE_HOUR = 3;
 
+// Captures earn the ember through the same night/day sequence as a player.
+
 function playStory(world, name) {
   if (name === 'night') {
     inspectHotspot(world, 'window');
+    inspectHotspot(world, 'hearth');
   } else if (name === 'beam') {
+    inspectHotspot(world, 'window');
+    inspectHotspot(world, 'hearth');
+    inspectHotspot(world, 'window');
     inspectHotspot(world, 'teapot');
     inspectHotspot(world, 'portrait');
     world.mira.x = 778;
     world.mira.targetX = 778;
   } else if (name === 'win') {
+    inspectHotspot(world, 'window');
+    inspectHotspot(world, 'hearth');
+    inspectHotspot(world, 'window');
     inspectHotspot(world, 'teapot');
     inspectHotspot(world, 'portrait');
     inspectHotspot(world, 'window');

@@ -12,7 +12,7 @@ export function turnRoom(world) {
   world.inventory.selected = null;
   const line = world.phase === 'night'
     ? 'Moonlight settles in. Biscuit’s ears wake before the rest of him.'
-    : 'Daylight returns. The teapot clears its throat in a familiar key.';
+    : world.hearthLit ? 'Daylight returns. The warmed teapot clears its throat in a familiar key.' : 'Daylight returns. The teapot waits for the hearth’s borrowed warmth.';
   say(world, 'Mira', line);
   return line;
 }
@@ -21,8 +21,15 @@ export function inspectHotspot(world, id) {
   if (id === 'window') return turnRoom(world);
   if (id === 'teapot') {
     if (world.phase !== 'day') return say(world, 'Mira', 'The teapot is quiet under moonlight. It only whistles for the Sun.');
+    if (!world.hearthLit) return say(world, 'Mira', 'Cold tea, cold clue. Biscuit remembers the hearth only catches after moonrise.');
     world.teapotHeard = true;
     return say(world, 'Mira', 'A little tune rises from the teapot. It seems to come from behind that portrait.');
+  }
+  if (id === 'hearth') {
+    if (world.phase !== 'night') return say(world, 'Mira', 'The hearth is banked for the day. Biscuit says the old ember wakes under moonlight.');
+    if (world.hearthLit) return say(world, 'Mira', 'The little ember keeps watch. Biscuit has already warmed his whiskers.');
+    world.hearthLit = true;
+    return say(world, 'Mira', 'A blue ember blooms gold. The teapot will remember this warmth at sunrise.');
   }
   if (id === 'portrait') {
     if (world.phase !== 'day') return say(world, 'Mira', 'The painted sky holds three o’clock. The clock has been waiting for this hour.');

@@ -56,7 +56,10 @@ try {
   const state=()=>page.evaluate(()=>window.__cottage);
   await click(600,490);assert((await state()).started);
   await click(307,696);await click(1008,267);assert.match((await state()).dialogue.text,/Fish belongs/);
-  await click(1022,409);await click(806,311);assert.deepEqual((await state()).beams,[true,false,false]);
+  await click(1022,409);assert.match((await state()).dialogue.text,/Cold tea/);
+  await click(303,381);assert(!(await state()).hearthLit);
+  await click(600,173);await click(303,381);assert((await state()).hearthLit);
+  await click(600,173);await click(1022,409);await click(806,311);assert.deepEqual((await state()).beams,[true,false,false]);
   await click(600,173);assert.equal((await state()).phase,'night');
   await click(600,173);assert.equal((await state()).phase,'day');await click(600,173);
   await click(307,696);await click(475,519);assert((await state()).catFed);
@@ -69,7 +72,7 @@ try {
   await page.keyboard.press('Enter');assert((await state()).started);
   await page.keyboard.press('r');assert(!(await state()).started);
   assert.deepEqual(errors,[]);
-  console.log('PASS: 4 browser captures, 512/300 previews, real input wrong use, day/night round trip, 3 beams, earned win, Play Again, Enter, R restart; zero page errors.');
+  console.log('PASS: 4 browser captures, 512/300 previews, cold-tea gate, night hearth, wrong use, 3 beams, earned win, Play Again, Enter, R restart; zero page errors.');
 } finally {
   if(browser)await browser.close();
   server.close();

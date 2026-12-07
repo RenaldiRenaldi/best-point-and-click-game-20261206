@@ -18,11 +18,12 @@ export const HOTSPOTS = {
   cat: { x: 475, y: 519, radius: 58, cursor: 'mouth', label: 'BISCUIT' },
   rug: { x: 610, y: 535, radius: 89, cursor: 'hand', label: 'RUG' },
   clock: { x: 1008, y: 267, radius: 48, cursor: 'hand', label: 'CLOCK' },
+  hearth: { x: 303, y: 381, radius: 60, cursor: 'hand', label: 'HEARTH' },
   jar: { x: 143, y: 696, radius: 48, cursor: 'hand', label: 'SUN-JAR' },
   fish: { x: 307, y: 696, radius: 44, cursor: 'hand', label: 'FISH' }
 };
 
 export const ACTIVE_HOTSPOTS = {
-  day: ['teapot', 'portrait', 'clock', 'window'],
-  night: ['cat', 'rug', 'clock', 'window']
+  day: ['teapot', 'portrait', 'clock', 'cat', 'hearth', 'window'],
+  night: ['cat', 'rug', 'clock', 'hearth', 'window']
 };
