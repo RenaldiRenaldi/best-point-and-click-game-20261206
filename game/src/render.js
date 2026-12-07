@@ -173,7 +173,11 @@ function labels(w) {
   const positions={teapot:[1022,354,'LISTEN · TEAPOT'],portrait:[806,222,'LOOK · PORTRAIT'],cat:[468,449,w.catFed?'TALK · BISCUIT':'TALK / FEED'],rug:[674,588,'LIFT · RUG'],clock:[1008,180,'SET · CLOCK']};
   for(const id of activeHotspots(w)){
     if(id==='window')continue;
-    const [x,y,s]=positions[id]; const spot=HOTSPOTS[id];
+    // The first daylight composition highlights its three story clues. The clock
+    // remains usable in either phase, with its explicit prompt revealed at night.
+    if(id==='clock' && !night && (!w.hover || w.hover.id!=='clock')) continue;
+    let [x,y,s]=positions[id]; let spot=HOTSPOTS[id];
+    if(id==='cat' && w.catMoved) {x=Math.min(1035,w.mira.x+104);y=478;spot={x,y:531,radius:45};}
     glow(spot.x,spot.y,spot.radius+8,night?'#9edbd51b':'#ffde841c');
     c.font='bold 14px sans-serif';const tw=c.measureText(s).width+24;rect(x-tw/2,y-17,tw,25,night?'#233542e8':'#49383de8');text(s,x,y,14,night?'#c0e5e1':'#ffe2a0','center','sans-serif');
     oval(x-tw/2+7,y-5,2.5,2.5,night?'#afddd5':'#f6d184');
@@ -203,7 +207,7 @@ function interfacePainting(w,cursor) {
   rect(103,671,94,70,'#3b4850');jar(143,702,w,.83);text(`${foundBeams(w)}/3`,181,730,13,'#ffdf9a','right','sans-serif');
   const selected=w.inventory.selected==='fish';rect(259,671,96,70,selected?'#6b6752':'#3b4850');
   path([[282,705],[297,694],[321,696],[333,705],[321,714],[297,716]],'#b8c6b9','#182f3b',2);path([[282,705],[271,693],[271,717]],'#d5ba8d');oval(322,702,2,2,'#27303a');line([[302,698],[308,706],[301,713]],'#698c8b',2);
-  text('SUN-JAR',211,691,14,'#e5d6b8','left','sans-serif');text('FISH',369,691,14,'#e5d6b8','left','sans-serif');
+  text('JAR',208,691,14,'#e5d6b8','left','sans-serif');text('FISH',369,691,14,'#e5d6b8','left','sans-serif');
   text(selected?'Selected · click Biscuit':'Click an object, then its story.',461,701,19,'#ddcaaa');
   text('CLICK TO WALK & USE  /  ESC TO PUT AWAY',461,727,12,'#91a8ae','left','sans-serif');
   const verbs={eye:'LOOK AT',hand:'USE',mouth:'TALK TO',walk:'WALK'};
