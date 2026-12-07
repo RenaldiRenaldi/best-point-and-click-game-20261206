@@ -10,6 +10,14 @@ function playStory(world, name) {
   if (name === 'night') {
     inspectHotspot(world, 'window');
     inspectHotspot(world, 'hearth');
+    inspectHotspot(world, 'window');
+    inspectHotspot(world, 'teapot');
+    inspectHotspot(world, 'portrait');
+    inspectHotspot(world, 'window');
+    chooseItem(world, 'fish');
+    useSelectedItem(world, 'cat');
+    // Biscuit speaks only after the first beam is safely in the jar.
+    inspectHotspot(world, 'cat');
   } else if (name === 'beam') {
     inspectHotspot(world, 'window');
     inspectHotspot(world, 'hearth');
