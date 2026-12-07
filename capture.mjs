@@ -49,9 +49,10 @@ try {
   }
   await page.setViewportSize({width:1024,height:640});
   const click=async(x,y)=>{
+    console.log('Pointer story:',x,y);
     const b=await page.locator('canvas').boundingBox();
     await page.mouse.click(b.x+x*b.width/1200,b.y+y*b.height/750);
-    await page.waitForFunction(()=>!window.__cottage.mira.walking && !window.__cottage.queuedAction);
+    await page.waitForFunction(()=>!window.__cottage.mira.walking && !window.__cottage.queuedAction,{},{timeout:15000});
   };
   const state=()=>page.evaluate(()=>window.__cottage);
   await click(600,490);assert((await state()).started);

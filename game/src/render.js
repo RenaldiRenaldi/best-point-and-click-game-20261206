@@ -1,6 +1,7 @@
 import { WIDTH, HEIGHT, HOTSPOTS } from './config.js';
 import { foundBeams } from './world.js';
 import { activeHotspots } from './puzzles.js';
+import { paintWallAndLight, paintDomesticDetails } from './painted-details.js';
 
 // A small gouache theatre: opaque brush marks, coloured shadows and carved silhouettes.
 let c;
@@ -28,7 +29,7 @@ function plant(x,y,s=1) {
 
 function room(w) {
   const night=w.phase==='night'&&!w.won;
-  const wall=c.createLinearGradient(0,70,0,480);wall.addColorStop(0,night?'#344352':'#b18a66');wall.addColorStop(1,night?'#263440':'#d1ad7c');rect(0,0,1200,600,wall);
+  const wall=c.createLinearGradient(0,70,0,480);wall.addColorStop(0,night?'#26374f':'#a57c59');wall.addColorStop(1,night?'#34475a':'#dec08a');rect(0,0,1200,600,wall);
   // Plaster wears little broken, dry-brush marks rather than a flat fill.
   for(let i=0;i<1600;i++) {const x=grain(i+7)*1200,y=grain(i+1700)*480;rect(x,y,3+grain(i+80)*24,1+grain(i+5)*3,night?'#aac5cc09':'#f9e0aa15');}
   path([[0,431],[1200,431],[1200,600],[0,600]],night?'#514a49':'#a87550');
@@ -43,10 +44,12 @@ function room(w) {
   rect(1173,61,27,370,'#45363b');
   // Window light is broad and translucent, never hiding the character or clues.
   path([[528,300],[692,300],[957,580],[315,580]],night?'#9bcfdc0c':'#ffdf9023');
+  paintWallAndLight(c,night);
   windowPainting(w,night);
-  hearth(night);
+  hearth(night,w.hearthLit);
   furniture(w,night);
-  if(night) {glow(311,407,247,'#f9903830');glow(598,206,230,'#90cbe51c');}
+  paintDomesticDetails(c,night,w.hearthLit);
+  if(night) {if(w.hearthLit)glow(311,407,247,'#f9903830');glow(598,206,230,'#90cbe51c');}
   else glow(600,207,280,'#ffdb7018');
 }
 
@@ -69,19 +72,26 @@ function windowPainting(w,night) {
   path([[458,96],[497,94],[504,136],[484,226],[467,267],[472,342],[433,342],[448,233]],night?'#385b6b':'#9b514b',INK,3);
   path([[742,96],[703,94],[696,136],[716,226],[733,267],[728,342],[767,342],[752,233]],night?'#385b6b':'#9b514b',INK,3);
   for(let i=0;i<5;i++){line([[457+i*7,117],[466+i*3,229]],night?'#73a0a044':'#d7956a55',2);line([[744-i*7,117],[735-i*3,229]],night?'#73a0a044':'#d7956a55',2);}
+  for(let i=0;i<12;i++) {
+    const y=128+i*14;
+    line([[450,y],[463,y+3]],night?'#9fbfba35':'#efbf8555',1);
+    line([[738,y],[752,y-3]],night?'#9fbfba35':'#efbf8555',1);
+  }
   line([[446,238],[480,246]],'#d7b376',5);line([[722,246],[756,238]],'#d7b376',5);
   text(night?'CLICK MOON · TURN TO DAY':'CLICK SUN · TURN TO NIGHT',600,382,18,night?'#bddee3':'#fff0c9','center','sans-serif');
 }
 
-function hearth(night) {
+function hearth(night,lit) {
   path([[196,174],[403,174],[426,448],[178,448]],night?'#5d5c62':'#8a7c70',INK,4);
   for(let r=0;r<7;r++)for(let j=0;j<4;j++){const x=194+j*53+(r%2?-19:0),y=183+r*37;path([[x+3,y],[x+48,y-3],[x+52,y+29],[x+5,y+31]],night?(j%2?'#626068':'#56565e'):(j%2?'#9c8d78':'#b3a087'),INK,2);line([[x+8,y+4],[x+40,y+2]],'#e9c99933',2);}
   rect(169,254,267,19,'#49373b');rect(161,247,283,12,'#b07c54');line([[167,249],[434,249]],'#e5b67b',3);
   path([[231,427],[231,345],[245,316],[299,303],[357,317],[374,345],[374,427]],'#2b2b34',INK,5);
   path([[247,410],[247,349],[258,330],[300,319],[345,333],[358,352],[358,410]],'#633b37');
+  if(lit) {
   glow(303,381,75,'#ff9e4d88');
   path([[260,407],[267,369],[280,386],[289,346],[305,380],[320,339],[324,378],[340,362],[350,407]],'#e68141');
   path([[279,408],[286,383],[299,365],[307,398],[321,375],[333,407]],'#ffc96b');path([[296,408],[307,387],[315,409]],'#fff0aa');
+  } else {glow(303,401,37,night?'#8eb7e74a':'#ac685122');oval(303,402,9,4,night?'#9bcee3':'#9d6452');}
   line([[258,412],[339,397]],'#49343a',8);line([[268,396],[344,414]],'#573b3a',9);
   rect(211,428,185,22,'#4b4146');rect(177,448,250,14,night?'#6c6567':'#b4a087');
   pot(204,229,.65,'#7e9b94');pot(244,230,.8,'#b6704e');pot(384,231,.7,'#8d9e8b');
@@ -118,7 +128,7 @@ function furniture(w,night) {
   path([[922,435],[1105,430],[1140,451],[949,465]],'#91634c',INK,4);line([[934,438],[1103,436]],'#d6a576',3);
   rect(1064,417,53,10,'#4a6672');rect(1071,407,43,10,'#b97f59');rect(1069,402,43,5,'#e0c99b');
   oval(1016,424,33,9,'#644b48');oval(1018,409,25,21,night?'#7a9d9e':'#8caeaa');path([[997,405],[973,389],[981,416],[1001,421]],'#8caeaa',INK,2);c.strokeStyle='#8caeaa';c.lineWidth=7;c.beginPath();c.arc(1042,407,13,-1.5,1.6);c.stroke();oval(1018,390,21,5,'#b4c5b1');oval(1018,384,5,5,'#d6ba7e');
-  if(!night)for(let i=0;i<3;i++)line([[1004+i*12,375],[999+i*12,363],[1007+i*12,349]],'#f6e7c477',2);
+  if(w.hearthLit&&!night)for(let i=0;i<3;i++)line([[1004+i*12,375],[999+i*12,363],[1007+i*12,349]],'#f6e7c477',2);
   plant(1139,380,.8);
   // Woven rug, with a lifted corner after Biscuit's pounce.
   path([[420,489],[759,489],[838,572],[348,572]],night?'#79565f':'#a85f55',INK,3);
@@ -158,21 +168,26 @@ function mira(w) {
   line([[-12,-38],[-15+step,-8]],'#343440',13);line([[11,-38],[12-step,-7]],'#343440',13);
   path([[-22+step,-10],[-5+step,-10],[-5+step,0],[-26+step,0]],'#382b36');path([[5-step,-10],[20-step,-10],[26-step,0],[5-step,0]],'#382b36');
   path([[-20,-101],[15,-102],[26,-42],[-29,-42]],'#3f6370',INK,3);path([[-10,-92],[9,-92],[18,-48],[-17,-48]],'#73929a');
+  path([[14,-96],[24,-45],[12,-43],[5,-87]],'#2d4b61');
+  line([[-17,-88],[-22,-49]],'#a7b6a4',2);line([[-13,-62],[9,-62]],'#b5b69b77',1);
+  for(let i=0;i<3;i++)oval(0,-84+i*13,1.7,1.7,'#e0c99b');
   line([[-18,-93],[-31,-65],[-26,-53]],'#4d7380',12);line([[16,-93],[31,-67],[28,-50]],'#4d7380',12);oval(-26,-50,6,8,'#d6a183');oval(28,-48,6,8,'#d6a183');
   rect(-8,-112,17,17,'#d69e7d');oval(0,-126,21,25,'#d6a183');
   path([[-23,-124],[-22,-145],[-10,-157],[10,-158],[27,-142],[24,-119],[14,-132],[9,-145],[-7,-134]],'#382e3b');
   path([[-21,-143],[-33,-126],[-24,-116],[-19,-128]],'#382e3b');
   oval(8,-126,2.2,2.5,'#3b3340');line([[14,-116],[8,-114]],'#9c5f57',2);
   path([[-19,-108],[16,-109],[19,-99],[-13,-96]],'#d45451',INK,2);line([[-13,-104],[11,-105]],'#ef9a74',2);
+  for(let i=0;i<5;i++)line([[-57+i*4,-96],[-60+i*4,-89]],'#efb18666',1);
   if(foundBeams(w)>0&&!w.won){glow(30,-59,43,'#ffda6e55');star(31,-61,11);}
   c.restore();
 }
 
 function labels(w) {
   const night=w.phase==='night';
-  const positions={teapot:[1022,354,'LISTEN · TEAPOT'],portrait:[806,222,'LOOK · PORTRAIT'],cat:[468,449,w.catFed?'TALK · BISCUIT':'TALK / FEED'],rug:[674,588,'LIFT · RUG'],clock:[1008,180,'SET · CLOCK']};
+  const positions={hearth:[303,297,w.hearthLit?'WARM · HEARTH':'WAKE · EMBER'],teapot:[1022,354,'LISTEN · TEAPOT'],portrait:[806,222,'LOOK · PORTRAIT'],cat:[468,449,w.catFed?'TALK · BISCUIT':'TALK / FEED'],rug:[674,588,'LIFT · RUG'],clock:[1008,180,'SET · CLOCK']};
   for(const id of activeHotspots(w)){
     if(id==='window')continue;
+    if((id==='hearth'||id==='cat')&&!night&&(!w.hover||w.hover.id!==id))continue;
     // The first daylight composition highlights its three story clues. The clock
     // remains usable in either phase, with its explicit prompt revealed at night.
     if(id==='clock' && !night && (!w.hover || w.hover.id!=='clock')) continue;
